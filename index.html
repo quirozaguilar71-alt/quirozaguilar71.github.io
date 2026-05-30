@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmacia San Martín - Delivery a Domicilio</title>
+
+  <!-- Fuentes de Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================
+       RESET Y BASE
+    ===================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f0f4f8;
+      color: #1a1a2e;
+    }
+
+    /* =====================
+       HEADER / NAVEGACIÓN
+    ===================== */
+    header {
+      background-color: #ffffff;
+      border-bottom: 2px solid #e3f2fd;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #0C447C;
+    }
+
+    .logo span {
+      color: #1D9E75;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #185FA5;
+      font-weight: 700;
+      font-size: 14px;
+      margin-left: 20px;
+    }
+
+    nav a:hover {
+      color: #1D9E75;
+    }
+
+    /* =====================
+       HERO (SECCIÓN PRINCIPAL)
+    ===================== */
+    .hero {
+      background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%);
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: #185FA5;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #0C447C;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #185FA5;
+      max-width: 500px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* =====================
+       BOTONES
+    ===================== */
+    .btn-primary {
+      background-color: #25D366;
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: #1ebe5d;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #185FA5;
+      border: 2px solid #185FA5;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e3f2fd;
+    }
+
+    /* =====================
+       CÓMO FUNCIONA
+    ===================== */
+    .como-funciona {
+      padding: 60px 24px;
+      background-color: #ffffff;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0C447C;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    .pasos {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .paso {
+      background-color: #f0f4f8;
+      border-radius: 16px;
+      padding: 30px 24px;
+      width: 200px;
+      text-align: center;
+    }
+
+    .paso-numero {
+      background-color: #185FA5;
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .paso h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0C447C;
+      margin-bottom: 6px;
+    }
+
+    .paso p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* =====================
+       PRODUCTOS
+    ===================== */
+    .productos {
+      padding: 60px 24px;
+      background-color: #f0f4f8;
+      text-align: center;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .producto-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      border: 1px solid #e0e0e0;
+      transition: transform 0.2s;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .producto-icono {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .producto-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .producto-precio {
+      font-size: 16px;
+      font-weight: 800;
+      color: #185FA5;
+    }
+
+    .producto-detalle {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* =====================
+       ZONA DE REPARTO
+    ===================== */
+    .zona {
+      padding: 60px 24px;
+      background-color: #ffffff;
+      text-align: center;
+    }
+
+    .zona-info {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .zona-card {
+      background-color: #e3f2fd;
+      border-radius: 16px;
+      padding: 24px;
+      width: 200px;
+    }
+
+    .zona-card .icono {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .zona-card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0C447C;
+      margin-bottom: 4px;
+    }
+
+    .zona-card p {
+      font-size: 13px;
+      color: #185FA5;
+    }
+
+    /* =====================
+       BOTÓN FLOTANTE WHATSAPP
+    ===================== */
+    .whatsapp-flotante {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #25D366;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+    }
+
+    .whatsapp-flotante:hover {
+      background-color: #1ebe5d;
+    }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    footer {
+      background-color: #0C447C;
+      color: #b3d4f5;
+      text-align: center;
+      padding: 30px 24px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    .redes {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .redes a {
+      color: #b3d4f5;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .redes a:hover {
+      color: #ffffff;
+    }
+
+    /* =====================
+       RESPONSIVE (CELULAR)
+    ===================== */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      .pasos {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .paso {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      nav {
+        display: none; /* en celular se oculta el menú */
+      }
+
+      .whatsapp-flotante span {
+        display: none; /* en celular solo muestra el ícono */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================
+       HEADER
+  ===================== -->
+  <header>
+    <div class="logo">Farmacia <span>San Martín</span></div>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#como-funciona">Cómo pedir</a>
+      <a href="#zona">Cobertura</a>
+    </nav>
+  </header>
+
+  <!-- =====================
+       HERO
+  ===================== -->
+  <section class="hero">
+    <span class="hero-badge">🛵 DELIVERY A DOMICILIO · TRUJILLO</span>
+    <h1>Productos de salud<br />hasta tu puerta</h1>
+    <p>Sin salir de casa. Rápido, cómodo y con precio justo. Escríbenos y te llevamos lo que necesitas.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/51944000000?text=Hola,%20quiero%20hacer%20un%20pedido" class="btn-primary" target="_blank">
+        💬 Pedir por WhatsApp
+      </a>
+      <a href="#productos" class="btn-secondary">Ver productos</a>
+    </div>
+  </section>
+
+  <!-- =====================
+       CÓMO FUNCIONA
+  ===================== -->
+  <section class="como-funciona" id="como-funciona">
+    <h2 class="section-title">¿Cómo pedir?</h2>
+    <p class="section-sub">Solo 3 pasos y listo</p>
+    <div class="pasos">
+      <div class="paso">
+        <div class="paso-numero">1</div>
+        <h3>Escríbenos</h3>
+        <p>Mándanos un mensaje por WhatsApp con lo que necesitas</p>
+      </div>
+      <div class="paso">
+        <div class="paso-numero">2</div>
+        <h3>Coordinamos</h3>
+        <p>Te confirmamos el precio y la hora de entrega</p>
+      </div>
+      <div class="paso">
+        <div class="paso-numero">3</div>
+        <h3>Recibe en casa</h3>
+        <p>Te llevamos el pedido directo a tu puerta 🏠</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================
+       PRODUCTOS
+  ===================== -->
+  <section class="productos" id="productos">
+    <h2 class="section-title">Nuestros productos</h2>
+    <p class="section-sub">Todo lo que necesitas, siempre disponible</p>
+    <div class="productos-grid">
+
+      <div class="producto-card">
+        <div class="producto-icono">🧴</div>
+        <h3>Alcohol 70°</h3>
+        <p class="producto-precio">S/ 3.50</p>
+        <p class="producto-detalle">250 ml</p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icono">🩹</div>
+        <h3>Venda elástica</h3>
+        <p class="producto-precio">S/ 4.00</p>
+        <p class="producto-detalle">3" × 5 yardas</p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icono">💊</div>
+        <h3>Pastillas</h3>
+        <p class="producto-precio">Desde S/ 0.50</p>
+        <p class="producto-detalle">Por tableta</p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icono">🎨</div>
+        <h3>Violeta de genciana</h3>
+        <p class="producto-precio">S/ 2.50</p>
+        <p class="producto-detalle">15 ml</p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icono">🎨</div>
+        <h3>Tintes capilares</h3>
+        <p class="producto-precio">S/ 12.00</p>
+        <p class="producto-detalle">Varios tonos</p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icono">🧻</div>
+        <h3>Paños húmedos</h3>
+        <p class="producto-precio">S/ 5.00</p>
+        <p class="producto-detalle">Paquete x 80</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================
+       ZONA DE REPARTO
+  ===================== -->
+  <section class="zona" id="zona">
+    <h2 class="section-title">Zona de cobertura</h2>
+    <p class="section-sub">Atendemos en Trujillo y distritos cercanos</p>
+    <div class="zona-info">
+      <div class="zona-card">
+        <div class="icono">📍</div>
+        <h3>Cobertura</h3>
+        <p>Trujillo, Víctor Larco, El Porvenir, Florencia de Mora</p>
+      </div>
+      <div class="zona-card">
+        <div class="icono">🕐</div>
+        <h3>Horario</h3>
+        <p>Lunes a Sábado<br />8:00 am – 8:00 pm</p>
+      </div>
+      <div class="zona-card">
+        <div class="icono">🛵</div>
+        <h3>Entrega</h3>
+        <p>Coordinamos contigo la hora exacta</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================
+       FOOTER
+  ===================== -->
+  <footer>
+    <div class="redes">
+      <a href="#">📘 Facebook</a>
+      <a href="#">📸 Instagram</a>
+      <a href="#">🎵 TikTok</a>
+    </div>
+    <p><strong>Farmacia San Martín</strong> · Delivery a domicilio en Trujillo</p>
+    <p style="margin-top: 6px;">📱 +51 944 000 000 &nbsp;|&nbsp; © 2025</p>
+  </footer>
+
+  <!-- =====================
+       BOTÓN FLOTANTE WHATSAPP
+  ===================== -->
+  <a
+    href="https://wa.me/51944000000?text=Hola,%20quiero%20hacer%20un%20pedido"
+    class="whatsapp-flotante"
+    target="_blank"
+  >
+    💬 <span>WhatsApp</span>
+  </a>
+
+</body>
+</html>
